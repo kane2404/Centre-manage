@@ -1,0 +1,46 @@
+{% extends 'centre/base.html' %}
+{% block content %}
+<h1>Tableau de bord</h1>
+
+{% if role == 'ADMIN' or role == 'STAFF' %}
+<div class="cards">
+    <div class="card"><h3>Élèves actifs</h3><p>{{ students_count }}</p></div>
+    <div class="card"><h3>Présences du jour</h3><p>{{ today_attendance }}</p></div>
+    <div class="card"><h3>Emprunts en cours</h3><p>{{ active_loans }}</p></div>
+    <div class="card"><h3>Subventions totales</h3><p>{{ subsidy_total }}</p></div>
+</div>
+<p>Admin gère les comptes, suspensions et affectations via <a href="/admin/">l'admin Django</a>.</p>
+{% endif %}
+
+{% if role == 'PARENT' %}
+<h2>Présence de vos enfants</h2>
+<ul>
+{% for child in children %}
+<li>{{ child }}</li>
+{% empty %}
+<li>Aucun enfant affecté.</li>
+{% endfor %}
+</ul>
+<table>
+<tr><th>Élève</th><th>Date</th><th>Source</th></tr>
+{% for item in attendance %}
+<tr><td>{{ item.student }}</td><td>{{ item.check_in }}</td><td>{{ item.get_source_display }}</td></tr>
+{% empty %}
+<tr><td colspan="3">Aucune présence.</td></tr>
+{% endfor %}
+</table>
+{% endif %}
+
+{% if role == 'SPONSOR' %}
+<h2>Élèves parrainés et notes</h2>
+<ul>
+{% for s in sponsored_students %}<li>{{ s }}</li>{% empty %}<li>Aucun élève.</li>{% endfor %}
+</ul>
+<table>
+<tr><th>Élève</th><th>Matière</th><th>Note</th><th>Date</th></tr>
+{% for g in grades %}
+<tr><td>{{ g.student }}</td><td>{{ g.subject }}</td><td>{{ g.score }}</td><td>{{ g.exam_date }}</td></tr>
+{% empty %}<tr><td colspan="4">Aucune note.</td></tr>{% endfor %}
+</table>
+{% endif %}
+{% endblock %}
