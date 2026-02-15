@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Centre</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; }
+        nav { margin-bottom: 2rem; }
+        .cards { display: grid; grid-template-columns: repeat(4, minmax(140px, 1fr)); gap: 1rem; }
+        .card { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { border: 1px solid #ddd; padding: 0.5rem; text-align: left; }
+    </style>
+</head>
+<body>
+<nav>
+    <strong>Centre Manager</strong> |
+    {% if user.is_authenticated %}
+        Connecté: {{ user.username }} ({{ user.get_role_display }})
+        <a href="{% url 'logout' %}">Déconnexion</a>
+    {% endif %}
+</nav>
+{% block content %}{% endblock %}
+</body>
+</html>
